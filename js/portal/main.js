@@ -10,8 +10,8 @@ CARE.db.init().then(function () {
 }).catch(function () {
   document.getElementById('app').innerHTML =
     '<div style="max-width:520px;margin:80px auto;padding:0 20px"><div class="note red">' + icon('alert', 18) +
-    '<span><b>Cannot reach the CARE server</b>Start it with <code>python server.py</code> and open the address it prints. ' +
-    'Opening the HTML file directly, or using Live Server / <code>http.server</code>, will not work any more.</span></div></div>';
+    '<span><b>Cannot reach the CARE server</b>Start it with <code>go run ./server</code> and open the address it prints. ' +
+    'Opening the HTML file directly, or using Live Server / a simple file server, will not work any more.</span></div></div>';
 });
 
 // If the server says the session ended (expired, deactivated, signed out elsewhere) go back to the sign-in screen
