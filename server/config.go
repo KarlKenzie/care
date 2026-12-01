@@ -101,6 +101,31 @@ func loadConfig() (*Config, error) {
 	if v := os.Getenv("CARE_TRUST_PROXY"); v != "" {
 		c.TrustProxy = v == "1"
 	}
+	// E-mail (EmailJS / SMTP) gikan sa environment variables — gamiton kini sa Render kay ang server-config.json wala ma-upload.
+	for env, dst := range map[string]*string{
+		"EMAILJS_SERVICE_ID":  &c.Email.EmailJS.ServiceID,
+		"EMAILJS_TEMPLATE_ID": &c.Email.EmailJS.TemplateID,
+		"EMAILJS_PUBLIC_KEY":  &c.Email.EmailJS.PublicKey,
+		"EMAILJS_PRIVATE_KEY": &c.Email.EmailJS.PrivateKey,
+		"SMTP_HOST":           &c.Email.SMTP.Host,
+		"SMTP_USER":           &c.Email.SMTP.User,
+		"SMTP_PASSWORD":       &c.Email.SMTP.Password,
+		"SMTP_FROM":           &c.Email.SMTP.From,
+	} {
+		if v := os.Getenv(env); v != "" {
+			*dst = v
+		}
+	}
+	if v := os.Getenv("SMTP_PORT"); v != "" {
+		n, err := strconv.Atoi(v)
+		if err != nil {
+			return nil, fmt.Errorf("SMTP_PORT is not a number: %q", v)
+		}
+		c.Email.SMTP.Port = n
+	}
+	if v := os.Getenv("SMTP_SSL"); v != "" {
+		c.Email.SMTP.SSL = v == "1"
+	}
 	if v := os.Getenv("CARE_PBKDF2_ITER"); v != "" {
 		n, err := strconv.Atoi(v)
 		if err != nil {
